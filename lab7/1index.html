@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>City Selector</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="p-4">
+
+  
+  <div class="mb-4">
+    <label for="citySelect" class="form-label">Select a City:</label>
+    <select class="form-select" id="citySelect">
+      <option value="">Choose a capital</option>
+      <option value="flush-collapseOne">New York</option>
+      <option value="flush-collapseTwo">London</option>
+      <option value="flush-collapseThree">Tokyo</option>
+      <option value="flush-collapseFour">Paris</option>
+      <option value="flush-collapseFive">Sydney</option>
+      <option value="flush-collapseSix">Dubai</option>
+      <option value="flush-collapseSeven">Toronto</option>
+    </select>
+  </div>
+
+  <!-- Accordion -->
+  <div class="accordion accordion-flush" id="accordionFlushExample">
+<h6>New York <span class="badge text-bg-secondary">USA OVERPOPULATED CITY</span></h6>
+
+    <!-- New York -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+          New York
+        </button>
+      </h2>
+      <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          <div class="alert alert-primary" role="alert">New York City, often called "The Big Apple," is the largest city in the United States...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- London -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+          London
+        </button>
+      </h2>
+      <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          London is the capital of the United Kingdom, rich in history and home to the British monarchy...
+        </div>
+      </div>
+    </div>
+    <h6>Tokyo <span class="badge text-bg-secondary">EARTHQUAKE ZONE</span></h6>
+
+    <!-- Tokyo -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+          Tokyo
+        </button>
+      </h2>
+      <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          
+          Tokyo is Japan's bustling capital, blending modern innovation with traditional culture...
+        </div>
+      </div>
+    </div>
+
+    <!-- Paris -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+          Paris
+        </button>
+      </h2>
+      <div id="flush-collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          Paris, the capital of France, is known as the "City of Light."...
+        </div>
+      </div>
+    </div>
+
+    <!-- Sydney -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+          Sydney
+        </button>
+      </h2>
+      <div id="flush-collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          Sydney is Australia's largest city, best known for its stunning harbor...
+        </div>
+      </div>
+    </div>
+
+    <!-- Dubai -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
+          Dubai
+        </button>
+      </h2>
+      <div id="flush-collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          Dubai is a global city in the United Arab Emirates known for its luxury shopping...
+        </div>
+      </div>
+    </div>
+
+    <!-- Toronto -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+          Toronto
+        </button>
+      </h2>
+      <div id="flush-collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+        <div class="accordion-body">
+          Toronto is the largest city in Canada and a major multicultural hub...
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('citySelect').addEventListener('change', function () {
+      const allCollapses = document.querySelectorAll('.accordion-collapse');
+      allCollapses.forEach(collapse => {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapse);
+        bsCollapse.hide();
+      });
+
+      const selectedId = this.value;
+      if (selectedId) {
+        const target = document.getElementById(selectedId);
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(target);
+        bsCollapse.show();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
